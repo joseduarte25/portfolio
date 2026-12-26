@@ -5,7 +5,7 @@
 set -euo pipefail
 
 DOMAIN="jrduarte.dev"
-GH_USER="josetecno25"
+GH_USER="joseduarte25"
 ZONE_ID="$(aws route53 list-hosted-zones-by-name --dns-name "$DOMAIN" \
   --query "HostedZones[?Name=='${DOMAIN}.'].Id" --output text | sed 's#/hostedzone/##')"
 [ -n "$ZONE_ID" ] || { echo "No se encontró la zona de $DOMAIN" >&2; exit 1; }

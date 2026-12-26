@@ -2,7 +2,7 @@
 
 ## Requisitos
 
-- `git` y GitHub CLI (`gh`) autenticado como `josetecno25`.
+- `git` y GitHub CLI (`gh`) autenticado como `joseduarte25`.
 - AWS CLI configurada con credenciales de la cuenta del Proyecto (solo para cambios de DNS).
 
 ## Publicar cambios en la web
@@ -27,10 +27,10 @@ Desplegar manualmente sin cambios: `gh workflow run pages.yml`.
 
 ```bash
 dig +short A jrduarte.dev              # IPs 185.199.10x.153
-dig +short CNAME www.jrduarte.dev      # josetecno25.github.io.
+dig +short CNAME www.jrduarte.dev      # joseduarte25.github.io.
 curl -sI https://jrduarte.dev | head -1          # HTTP/2 200
 curl -sI https://www.jrduarte.dev | grep -i location   # → https://jrduarte.dev/
-gh api repos/josetecno25/portfolio/pages \
+gh api repos/joseduarte25/portfolio/pages \
   --jq '{cname, https_enforced, cert: .https_certificate.state}'
 ```
 

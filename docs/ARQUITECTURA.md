@@ -8,9 +8,9 @@ Visitante
    ▼
 Amazon Route 53  ── zona pública jrduarte.dev (cuenta AWS "New Project")
    │  A / AAAA  → IPs de GitHub Pages
-   │  CNAME www → josetecno25.github.io
+   │  CNAME www → joseduarte25.github.io
    ▼
-GitHub Pages  ── repositorio josetecno25/portfolio, carpeta site/
+GitHub Pages  ── repositorio joseduarte25/portfolio, carpeta site/
    │  Certificado HTTPS de Let's Encrypt (lo gestiona y renueva GitHub)
    ▼
 index.html, CSS, imágenes
@@ -22,7 +22,7 @@ index.html, CSS, imágenes
 |---|---|---|
 | `jrduarte.dev` | A | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 |
 | `jrduarte.dev` | AAAA | 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 |
-| `www.jrduarte.dev` | CNAME | josetecno25.github.io |
+| `www.jrduarte.dev` | CNAME | joseduarte25.github.io |
 | `jrduarte.dev` | NS / SOA | Gestionados por Route 53 (no tocar) |
 
 Se crean y actualizan con `infra/dns.sh`.
