@@ -183,7 +183,7 @@ svg .fill { fill: currentColor; stroke: none; }
 
 .hero__photo { display: grid; place-items: center; }
 .photo-frame {
-  position: relative; width: min(100%, 380px); aspect-ratio: 8 / 9;
+  position: relative; width: min(100%, 320px); aspect-ratio: 8 / 9;
   border-radius: 28px; padding: 6px;
   background: linear-gradient(140deg, var(--accent), var(--accent-2) 55%, #8b5cf6);
   box-shadow: 0 30px 60px -20px var(--glow);
@@ -460,7 +460,7 @@ a.contact__item:hover { border-color: var(--accent); transform: translateX(4px);
   .hero { padding-top: 110px; }
   .hero__grid { grid-template-columns: 1fr; gap: 3rem; }
   .hero__photo { order: -1; }
-  .photo-frame { width: min(72vw, 320px); }
+  .photo-frame { width: min(60vw, 260px); }
   .chip--1 { left: -8%; } .chip--2 { right: -10%; } .chip--3 { left: -6%; }
   .about, .contact { grid-template-columns: 1fr; gap: 2rem; }
   .about .section__head { position: static; }
