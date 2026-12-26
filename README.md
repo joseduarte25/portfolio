@@ -14,7 +14,11 @@ Portfolio personal de una sola página, publicado en **https://jrduarte.dev**.
 ```
 .
 ├── site/                      # Lo que se publica (la web)
-│   ├── index.html
+│   ├── index.html             # Contenido (una sola página)
+│   ├── css/styles.css         # Estilos, tema oscuro + claro
+│   ├── js/main.js             # Interactividad (sin dependencias)
+│   ├── img/                   # Foto, favicon, imagen para redes
+│   ├── cv/jose-duarte-cv.pdf  # Currículum descargable
 │   ├── CNAME                  # Dominio personalizado para GitHub Pages
 │   └── .nojekyll              # Sirve los archivos tal cual, sin Jekyll
 ├── .github/workflows/pages.yml  # Despliega site/ a GitHub Pages
@@ -23,6 +27,17 @@ Portfolio personal de una sola página, publicado en **https://jrduarte.dev**.
 └── docs/
     ├── ARQUITECTURA.md        # Cómo está montado y por qué
     └── OPERACIONES.md         # Cómo actualizar, verificar y resolver problemas
+```
+
+## Tecnología
+
+HTML5, CSS3 y JavaScript puro (sin frameworks, sin `npm`, sin compilación).
+Los logos de tecnologías se cargan de [Simple Icons](https://simpleicons.org) (CDN).
+
+## Ver la web en local
+
+```bash
+cd site && python3 -m http.server 8000   # abrir http://localhost:8000
 ```
 
 ## Actualizar la web

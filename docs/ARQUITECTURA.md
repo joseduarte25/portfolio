@@ -41,14 +41,42 @@ Se crean y actualizan con `infra/dns.sh`.
 4. **HTTPS obligatorio.** El dominio `.dev` está en la lista HSTS preload de los navegadores,
    que siempre fuerzan HTTPS. GitHub Pages emite y renueva el certificado automáticamente.
 
-## Funcionalidades previstas (sin backend propio)
+## Frontend
 
-| Función | Solución | Coste |
+Una sola página (`site/index.html`) con HTML, CSS y JavaScript puro, sin dependencias.
+
+| Sección | Contenido |
+|---|---|
+| Hero | Foto, nombre, rol con efecto de escritura, botones (Hablemos, WhatsApp, CV), redes, contadores |
+| Sobre mí | Resumen profesional y puntos clave |
+| Servicios | 6 tarjetas + logos de tecnologías |
+| Experiencia | Línea de tiempo con 4 puestos + educación |
+| Proyectos | 6 tarjetas con filtro por tecnología |
+| Contacto | WhatsApp, correo, LinkedIn y formulario |
+
+Funciones dinámicas (`site/js/main.js`):
+
+- **Tema oscuro por defecto** y botón para cambiar a claro; la elección se guarda en `localStorage`.
+- Texto con efecto de escritura, contadores animados, aparición de secciones al hacer scroll.
+- Menú resaltado según la sección visible; menú hamburguesa en móvil.
+- Foto con efecto 3D al pasar el ratón; brillo que sigue al cursor en las tarjetas.
+- Filtro de proyectos por tecnología.
+- Botón flotante de WhatsApp con mensaje predefinido.
+- Se respeta `prefers-reduced-motion` (sin animaciones si el usuario lo pide).
+
+Contenido tomado del perfil de LinkedIn y del CV exportado de LinkedIn (`site/cv/jose-duarte-cv.pdf`).
+
+## Formulario de contacto (sin backend propio)
+
+Lambda y SES están bloqueados en la cuenta del Proyecto, así que no hay backend en AWS.
+
+| Modo | Cuándo | Qué hace |
 |---|---|---|
-| Formulario de contacto | Servicio externo (Web3Forms / Formspree), envía al correo | Gratis |
-| WhatsApp | Enlace `https://wa.me/<número>?text=<mensaje>` | Gratis |
+| **WhatsApp** (actual) | `access_key` vacío en el formulario | Abre WhatsApp con nombre, correo, motivo y mensaje ya escritos |
+| **Web3Forms** | Se pone una clave de [web3forms.com](https://web3forms.com) | Envía el mensaje al correo sin salir de la página (gratis, 250 envíos/mes) |
 
-Lambda y SES están bloqueados en la cuenta del Proyecto, por eso el formulario usa un servicio externo.
+La clave de Web3Forms es pública por diseño (solo permite enviar al correo registrado).
+Ver OPERACIONES.md → "Activar el envío por correo".
 
 ## Plan de AWS y créditos
 

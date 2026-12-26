@@ -1,26 +1,486 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>jrduarte.dev — Próximamente</title>
-  <meta name="description" content="Portfolio de JR Duarte. Próximamente.">
-  <style>
-    :root { color-scheme: light dark; }
-    * { box-sizing: border-box; margin: 0; }
-    body { min-height: 100vh; display: grid; place-items: center; padding: 2rem;
-           font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-           background: #0f1115; color: #e8e8ea; }
-    main { max-width: 32rem; text-align: center; }
-    h1 { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -0.02em; }
-    p { margin-top: 1rem; color: #a0a3ab; line-height: 1.6; }
-    .dot { color: #4f8cff; }
-  </style>
+  <title>Jose Duarte — Desarrollador Full Stack | React · Laravel · WordPress</title>
+  <meta name="description" content="Jose Duarte, desarrollador Full Stack con más de 8 años de experiencia en React, Laravel, PHP, MySQL y WordPress a medida. Trabajo en remoto desde Venezuela.">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="canonical" href="https://jrduarte.dev/">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Vista previa al compartir el enlace -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jrduarte.dev/">
+  <meta property="og:title" content="Jose Duarte — Desarrollador Full Stack">
+  <meta property="og:description" content="React · Laravel · PHP · MySQL · WordPress a medida. +8 años. Remoto.">
+  <meta property="og:image" content="https://jrduarte.dev/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Aplica el tema guardado antes de pintar (evita parpadeo) -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#inicio">Saltar al contenido</a>
+
+  <!-- ===== Navegación ===== -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#inicio" class="logo" aria-label="Inicio">jrduarte<span>.dev</span></a>
+
+      <nav class="nav__links" id="menu" aria-label="Principal">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+        <a class="btn btn--sm btn--primary nav__cv" href="cv/jose-duarte-cv.pdf" download>Descargar CV</a>
+        <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
   <main>
-    <h1>jrduarte<span class="dot">.</span>dev</h1>
-    <p>Portfolio en construcción. Vuelve pronto.</p>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="badge"><span class="dot"></span> Disponible para proyectos y vacantes · Remoto</p>
+          <h1>Hola, soy <span class="grad">Jose Duarte</span></h1>
+          <p class="hero__role">
+            <span class="typed" id="typed" aria-live="polite">Desarrollador Full Stack</span><span class="caret" aria-hidden="true"></span>
+          </p>
+          <p class="hero__lead">
+            Construyo aplicaciones web completas con <strong>React</strong> y <strong>Laravel</strong>:
+            desde la interfaz hasta la base de datos y el despliegue en <strong>AWS</strong>.
+            He trabajado en sitios de marcas de alto tráfico como los blogs de <strong>Coppel</strong> y <strong>Nu México</strong>.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#contacto">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H5.2L4 17.2z"/></svg>
+              Hablemos
+            </a>
+            <a class="btn btn--wa js-wa" href="https://wa.me/584248038384" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+              WhatsApp
+            </a>
+            <a class="btn btn--ghost" href="cv/jose-duarte-cv.pdf" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+              Descargar CV
+            </a>
+          </div>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/jose-duarte-410921181/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6z"/></svg>
+            </a>
+            <a href="https://github.com/joseduarte25" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.5.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+            </a>
+            <a href="mailto:duartediaz2010@hotmail.com" aria-label="Correo" title="Correo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__photo">
+          <div class="photo-frame tilt" id="tilt">
+            <picture>
+              <source type="image/webp" srcset="img/jose-duarte-400.webp 400w, img/jose-duarte-720.webp 720w" sizes="(max-width: 860px) 70vw, 380px">
+              <img src="img/jose-duarte-720.jpg" srcset="img/jose-duarte-400.jpg 400w, img/jose-duarte-720.jpg 720w" sizes="(max-width: 860px) 70vw, 380px" width="720" height="810" alt="Foto de Jose Duarte" fetchpriority="high">
+            </picture>
+            <div class="chip chip--1"><img src="https://cdn.simpleicons.org/react" alt="" width="20" height="20"> React</div>
+            <div class="chip chip--2"><img src="https://cdn.simpleicons.org/laravel" alt="" width="20" height="20"> Laravel</div>
+            <div class="chip chip--3"><img src="https://cdn.simpleicons.org/wordpress/21759B" alt="" width="20" height="20"> WordPress</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container stats">
+        <div class="stat"><strong><span data-count="8">0</span>+</strong><span>años desarrollando para la web</span></div>
+        <div class="stat"><strong><span data-count="15">0</span>+</strong><span>años en tecnología</span></div>
+        <div class="stat"><strong><span data-count="4">0</span></strong><span>empresas y plataformas</span></div>
+        <div class="stat"><strong>100%</strong><span>remoto · horario LATAM</span></div>
+      </div>
+    </section>
+
+    <!-- ===== Sobre mí ===== -->
+    <section class="section" id="sobre-mi">
+      <div class="container about">
+        <div class="section__head reveal">
+          <p class="eyebrow">Sobre mí</p>
+          <h2>Una sola persona responsable de cada funcionalidad</h2>
+        </div>
+        <div class="about__body reveal">
+          <p>
+            Llevo más de <strong>8 años desarrollando para la web</strong> y más de <strong>15 en tecnología</strong>.
+            Me encargo del ciclo completo: interfaz, lógica, base de datos y despliegue. Así el equipo
+            tiene una sola persona responsable de cada funcionalidad.
+          </p>
+          <p>
+            Soy <strong>Ingeniero en Telecomunicaciones</strong>. Antes de dedicarme al desarrollo pasé 8 años en ingeniería
+            de transmisión de TV en vivo, donde gané criterio técnico en redes e infraestructura y calma para
+            resolver problemas en producción.
+          </p>
+          <p>
+            Trabajo en remoto desde Venezuela, en horario compatible con LATAM. Busco proyectos y equipos
+            donde pueda aportar en <strong>React</strong>, <strong>Laravel</strong> o <strong>WordPress avanzado</strong>.
+          </p>
+          <ul class="checks">
+            <li>Experiencia con marcas líderes de retail y fintech en México</li>
+            <li>Sitio bilingüe (español/inglés) de una aerolínea con publicación continua</li>
+            <li>Aplicaciones Laravel en producción con soporte y mantenimiento</li>
+            <li>Uso Claude y ChatGPT para entregar más rápido sin bajar la calidad</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Servicios ===== -->
+    <section class="section section--alt" id="servicios">
+      <div class="container">
+        <div class="section__head center reveal">
+          <p class="eyebrow">Lo que hago</p>
+          <h2>Servicios</h2>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8M12 17v4"/><path d="m9 9-2 2 2 2m6-4 2 2-2 2"/></svg></div>
+            <h3>Front-end</h3>
+            <p>React, JavaScript (ES6+), HTML5 y CSS3. Interfaces responsivas, rápidas y accesibles.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></svg></div>
+            <h3>Back-end</h3>
+            <p>PHP, Laravel y MySQL/MariaDB. APIs, paneles y aplicaciones a medida, del modelo de datos a producción.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/></svg></div>
+            <h3>WordPress a medida</h3>
+            <p>Temas y plugins propios, rendimiento y SEO on-page, alineados a la identidad de cada marca.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 9.5z"/><path d="M12 12v6m-2.5-2.5L12 18l2.5-2.5"/></svg></div>
+            <h3>Infraestructura</h3>
+            <p>AWS, Linux, dominios, DNS, certificados SSL y acceso seguro por VPN.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+            <h3>IA en el día a día</h3>
+            <p>Claude y ChatGPT para generar, revisar y depurar código y documentar, con prompts bien diseñados.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+            <h3>Landing pages y campañas</h3>
+            <p>Páginas promocionales responsivas, optimizadas en rendimiento y SEO, publicadas en CMS empresariales.</p>
+          </article>
+        </div>
+
+        <div class="tech reveal" aria-label="Tecnologías">
+          <h3 class="tech__title">Tecnologías con las que trabajo</h3>
+          <ul class="tech__list">
+            <li><img src="https://cdn.simpleicons.org/react" alt="" width="28" height="28" loading="lazy">React</li>
+            <li><img src="https://cdn.simpleicons.org/javascript" alt="" width="28" height="28" loading="lazy">JavaScript</li>
+            <li><img src="https://cdn.simpleicons.org/html5" alt="" width="28" height="28" loading="lazy">HTML5</li>
+            <li><img src="https://cdn.simpleicons.org/css" alt="" width="28" height="28" loading="lazy">CSS3</li>
+            <li><img src="https://cdn.simpleicons.org/php" alt="" width="28" height="28" loading="lazy">PHP</li>
+            <li><img src="https://cdn.simpleicons.org/laravel" alt="" width="28" height="28" loading="lazy">Laravel</li>
+            <li><img src="https://cdn.simpleicons.org/mysql" alt="" width="28" height="28" loading="lazy">MySQL</li>
+            <li><img src="https://cdn.simpleicons.org/mariadb" alt="" width="28" height="28" loading="lazy">MariaDB</li>
+            <li><img src="https://cdn.simpleicons.org/wordpress/21759B" alt="" width="28" height="28" loading="lazy">WordPress</li>
+            <li><img src="https://cdn.simpleicons.org/linux/FCC624" alt="" width="28" height="28" loading="lazy">Linux</li>
+            <li><img src="img/aws.svg" alt="" width="28" height="28" loading="lazy">AWS</li>
+            <li><img src="https://cdn.simpleicons.org/git" alt="" width="28" height="28" loading="lazy">Git</li>
+            <li><img src="https://cdn.simpleicons.org/webflow" alt="" width="28" height="28" loading="lazy">Webflow</li>
+            <li><img src="https://cdn.simpleicons.org/wix/0C6EFC" alt="" width="28" height="28" loading="lazy">Wix</li>
+            <li><img src="https://cdn.simpleicons.org/clickup" alt="" width="28" height="28" loading="lazy">ClickUp</li>
+            <li><img src="https://cdn.simpleicons.org/claude" alt="" width="28" height="28" loading="lazy" onerror="this.remove()">Claude</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Experiencia ===== -->
+    <section class="section" id="experiencia">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Trayectoria</p>
+          <h2>Experiencia</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="tl reveal">
+            <div class="tl__dot"></div>
+            <div class="tl__card">
+              <div class="tl__head">
+                <div>
+                  <h3>Desarrollador Web <span class="muted">(WordPress · Laravel · React)</span></h3>
+                  <p class="tl__org">Punto Rojo Digital · Remoto</p>
+                </div>
+                <span class="pill pill--now">ene. 2021 — actualidad</span>
+              </div>
+              <ul>
+                <li>Desarrollo y mantengo el blog corporativo de <strong>Coppel</strong> y el blog de <strong>Nu México</strong> en WordPress, con temas y plugins a medida.</li>
+                <li>Construyo funcionalidades a medida con PHP/Laravel y front-end en React cuando el proyecto va más allá del CMS.</li>
+                <li>Publico páginas y campañas en el sitio bilingüe de una aerolínea sobre Magnolia CMS y PROS airTRFX.</li>
+                <li>Diseño landing pages responsivas optimizadas en rendimiento y SEO on-page.</li>
+                <li>Integré Claude y ChatGPT en el flujo diario; coordino con diseño y marketing en ClickUp y Trello.</li>
+              </ul>
+              <div class="tags"><span>WordPress</span><span>Laravel</span><span>React</span><span>Magnolia CMS</span><span>SEO</span></div>
+            </div>
+          </li>
+
+          <li class="tl reveal">
+            <div class="tl__dot"></div>
+            <div class="tl__card">
+              <div class="tl__head">
+                <div>
+                  <h3>Desarrollador Web Freelance</h3>
+                  <p class="tl__org">Workana · Profesional independiente · Remoto</p>
+                </div>
+                <span class="pill">oct. 2018 — dic. 2020</span>
+              </div>
+              <ul>
+                <li>Sitios a medida en WordPress, Laravel, Wix y Webflow para clientes de distintos sectores, del diseño a la publicación.</li>
+                <li>Sitio WordPress de un parque de turismo de aventura en el Caribe.</li>
+                <li>Hosting, dominios, DNS y SSL en DreamHost y AWS, con copias de seguridad y soporte continuo.</li>
+              </ul>
+              <div class="tags"><span>WordPress</span><span>Laravel</span><span>Webflow</span><span>Wix</span><span>AWS</span></div>
+            </div>
+          </li>
+
+          <li class="tl reveal">
+            <div class="tl__dot"></div>
+            <div class="tl__card">
+              <div class="tl__head">
+                <div>
+                  <h3>Desarrollador Web y Programador</h3>
+                  <p class="tl__org">Grupo Tecnolink C.A · Remoto</p>
+                </div>
+                <span class="pill">ene. 2018 — dic. 2020</span>
+              </div>
+              <ul>
+                <li>Aplicaciones web a medida con PHP/Laravel, MySQL y JavaScript/React, del modelo de datos a la interfaz.</li>
+                <li>Despliegue y administración de entornos en AWS con acceso seguro por VPN; dominios, DNS y SSL.</li>
+                <li>Soporte técnico y mantenimiento de sistemas en producción.</li>
+              </ul>
+              <div class="tags"><span>PHP</span><span>Laravel</span><span>MySQL</span><span>React</span><span>AWS</span></div>
+            </div>
+          </li>
+
+          <li class="tl reveal">
+            <div class="tl__dot"></div>
+            <div class="tl__card">
+              <div class="tl__head">
+                <div>
+                  <h3>Técnico Especialista de Ingeniería</h3>
+                  <p class="tl__org">Corporación Venezolana de Televisión (ViVe TV) · Presencial</p>
+                </div>
+                <span class="pill">ene. 2010 — dic. 2017</span>
+              </div>
+              <ul>
+                <li>Instalación y mantenimiento de sistemas de transmisión de un canal nacional.</li>
+                <li>Operación de equipos audiovisuales, control master y unidades móviles en vivo.</li>
+                <li>Resolución de fallas en tiempo real sobre redes e infraestructura de telecomunicaciones.</li>
+              </ul>
+              <div class="tags"><span>Telecomunicaciones</span><span>Redes</span><span>Transmisión en vivo</span></div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="edu reveal">
+          <div class="edu__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></div>
+          <div>
+            <p class="eyebrow">Educación</p>
+            <h3>Ingeniería en Telecomunicaciones</h3>
+            <p class="muted">Universidad Nacional Experimental Politécnica de la Fuerza Armada (UNEFA) · 2006 — 2011</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Proyectos ===== -->
+    <section class="section section--alt" id="proyectos">
+      <div class="container">
+        <div class="section__head center reveal">
+          <p class="eyebrow">Trabajo destacado</p>
+          <h2>Proyectos</h2>
+          <p class="muted">Una muestra del tipo de trabajo que hago. Filtra por tecnología.</p>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="Filtrar proyectos">
+          <button class="filter is-active" data-filter="all" type="button">Todos</button>
+          <button class="filter" data-filter="wordpress" type="button">WordPress</button>
+          <button class="filter" data-filter="laravel" type="button">Laravel</button>
+          <button class="filter" data-filter="react" type="button">React</button>
+          <button class="filter" data-filter="cloud" type="button">Cloud</button>
+        </div>
+
+        <div class="projects">
+          <article class="project reveal" data-tags="wordpress">
+            <div class="project__media" style="--c1:#0b5fff;--c2:#ffd400">
+              <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="10" width="100" height="60" rx="6"/><rect x="18" y="20" width="50" height="6" rx="3"/><rect x="18" y="32" width="84" height="4" rx="2"/><rect x="18" y="40" width="70" height="4" rx="2"/><rect x="18" y="50" width="38" height="12" rx="3"/><rect x="62" y="50" width="38" height="12" rx="3"/></svg>
+            </div>
+            <div class="project__body">
+              <h3>Blog corporativo de Coppel</h3>
+              <p>Desarrollo y mantenimiento del blog de una de las cadenas de retail más grandes de México, con tema y plugins a medida.</p>
+              <div class="tags"><span>WordPress</span><span>PHP</span><span>SEO</span></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tags="wordpress">
+            <div class="project__media" style="--c1:#820ad1;--c2:#c56bff">
+              <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="10" width="100" height="60" rx="6"/><circle cx="28" cy="30" r="8"/><rect x="42" y="24" width="56" height="5" rx="2.5"/><rect x="42" y="33" width="40" height="4" rx="2"/><rect x="18" y="46" width="40" height="16" rx="3"/><rect x="62" y="46" width="40" height="16" rx="3"/></svg>
+            </div>
+            <div class="project__body">
+              <h3>Blog de Nu México</h3>
+              <p>Blog de la fintech Nu en México: tema a medida alineado a la marca, rendimiento y SEO on-page.</p>
+              <div class="tags"><span>WordPress</span><span>Fintech</span><span>SEO</span></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tags="react laravel">
+            <div class="project__media" style="--c1:#0ea5e9;--c2:#22d3ee">
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:34%"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+            </div>
+            <div class="project__body">
+              <h3>Sitio bilingüe de aerolínea</h3>
+              <p>Publicación continua de páginas y campañas promocionales en español e inglés sobre Magnolia CMS y PROS airTRFX.</p>
+              <div class="tags"><span>Magnolia CMS</span><span>airTRFX</span><span>Landing pages</span></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tags="laravel react">
+            <div class="project__media" style="--c1:#ff2d20;--c2:#ff8a65">
+              <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="10" width="28" height="60" rx="4"/><rect x="44" y="10" width="66" height="18" rx="4"/><rect x="44" y="32" width="31" height="38" rx="4"/><rect x="79" y="32" width="31" height="38" rx="4"/></svg>
+            </div>
+            <div class="project__body">
+              <h3>Aplicaciones Laravel a medida</h3>
+              <p>Paneles y sistemas internos con Laravel, MySQL y React: del modelo de datos a la interfaz, con soporte en producción.</p>
+              <div class="tags"><span>Laravel</span><span>MySQL</span><span>React</span></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tags="wordpress">
+            <div class="project__media" style="--c1:#10b981;--c2:#a3e635">
+              <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M10 68 L42 28 L62 50 L78 34 L110 68z"/><circle cx="92" cy="22" r="8"/></svg>
+            </div>
+            <div class="project__body">
+              <h3>Parque de turismo de aventura</h3>
+              <p>Sitio WordPress completo para un parque de aventura en el Caribe, del diseño a la publicación.</p>
+              <div class="tags"><span>WordPress</span><span>Diseño</span><span>Turismo</span></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tags="cloud">
+            <div class="project__media" style="--c1:#ff9900;--c2:#4f8cff">
+              <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M38 60a14 14 0 0 1-2-27.8A20 20 0 0 1 74 26a15 15 0 0 1 10 34z"/></svg>
+            </div>
+            <div class="project__body">
+              <h3>jrduarte.dev</h3>
+              <p>Este portfolio: HTML, CSS y JavaScript sin dependencias, DNS en AWS Route 53 y despliegue automático con GitHub Actions.</p>
+              <div class="tags"><span>AWS</span><span>GitHub Actions</span><span>JavaScript</span></div>
+              <a class="link" href="https://github.com/joseduarte25/portfolio" target="_blank" rel="noopener">Ver código →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contacto ===== -->
+    <section class="section" id="contacto">
+      <div class="container contact">
+        <div class="contact__info reveal">
+          <p class="eyebrow">Contacto</p>
+          <h2>¿Tienes un proyecto o una vacante?</h2>
+          <p class="muted">Escríbeme y te respondo lo antes posible. Si prefieres, hablemos directamente por WhatsApp.</p>
+
+          <div class="contact__list">
+            <a class="contact__item js-wa" href="https://wa.me/584248038384" target="_blank" rel="noopener">
+              <span class="contact__ico wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></span>
+              <span><strong>WhatsApp</strong><small>+58 424 803 8384</small></span>
+            </a>
+            <a class="contact__item" href="mailto:duartediaz2010@hotmail.com">
+              <span class="contact__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <span><strong>Correo</strong><small>duartediaz2010@hotmail.com</small></span>
+            </a>
+            <a class="contact__item" href="https://www.linkedin.com/in/jose-duarte-410921181/" target="_blank" rel="noopener">
+              <span class="contact__ico li"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6z"/></svg></span>
+              <span><strong>LinkedIn</strong><small>/in/jose-duarte-410921181</small></span>
+            </a>
+            <div class="contact__item static">
+              <span class="contact__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+              <span><strong>Ubicación</strong><small>Anzoátegui, Venezuela · Remoto</small></span>
+            </div>
+          </div>
+        </div>
+
+        <form class="form reveal" id="contact-form" novalidate>
+          <!-- Clave pública de Web3Forms (https://web3forms.com). Vacía = el formulario envía por WhatsApp. -->
+          <input type="hidden" name="access_key" value="">
+          <input type="hidden" name="subject" value="Nuevo mensaje desde jrduarte.dev">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="field">
+            <label for="f-name">Nombre</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Tu nombre">
+          </div>
+          <div class="field">
+            <label for="f-email">Correo</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="tu@correo.com">
+          </div>
+          <div class="field">
+            <label for="f-type">Motivo</label>
+            <select id="f-type" name="motivo">
+              <option>Proyecto web</option>
+              <option>Vacante / empleo</option>
+              <option>WordPress a medida</option>
+              <option>Consulta general</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg">Mensaje</label>
+            <textarea id="f-msg" name="message" rows="5" required maxlength="2000" placeholder="Cuéntame sobre tu proyecto…"></textarea>
+          </div>
+          <div class="form__actions">
+            <button class="btn btn--primary" type="submit" id="f-submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
+              Enviar mensaje
+            </button>
+            <p class="form__note" id="f-note" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year">2026</span> Jose Duarte · Hecho con HTML, CSS y JavaScript</p>
+      <a href="#inicio" class="link">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-float js-wa" href="https://wa.me/584248038384" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+    <span class="wa-float__tip">¿Hablamos?</span>
+  </a>
 </body>
 </html>

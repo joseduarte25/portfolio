@@ -23,6 +23,25 @@ gh run watch            # espera al despliegue en curso
 
 Desplegar manualmente sin cambios: `gh workflow run pages.yml`.
 
+## Editar el contenido
+
+| Qué cambiar | Dónde |
+|---|---|
+| Textos, experiencia, proyectos | `site/index.html` |
+| Colores de los temas | `site/css/styles.css` → bloques `[data-theme="dark"]` y `[data-theme="light"]` |
+| Número de WhatsApp y mensaje por defecto | `site/js/main.js` → `WHATSAPP` y `WA_DEFAULT_MSG` (y los `href` de `wa.me` en el HTML) |
+| Frases del efecto de escritura | `site/js/main.js` → `roles` |
+| Foto | `site/img/jose-duarte-{400,720}.{jpg,webp}` (proporción 8:9) |
+| CV | Reemplazar `site/cv/jose-duarte-cv.pdf` (mismo nombre) |
+
+Probar en local antes de publicar: `cd site && python3 -m http.server 8000`.
+
+## Activar el envío por correo (Web3Forms)
+
+1. Entrar en https://web3forms.com, escribir el correo donde quieres recibir los mensajes y copiar el *Access Key*.
+2. En `site/index.html`, pegarla en `<input type="hidden" name="access_key" value="">`.
+3. `git push`. Desde ese momento el formulario envía al correo; si falla, sugiere WhatsApp.
+
 ## Verificar que todo funciona
 
 ```bash
