@@ -1,0 +1,4 @@
+# Inventario con IDs de la cuenta AWS: se mantiene solo en local
+infra/RECURSOS.md
+.env
+*.local
